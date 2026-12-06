@@ -1,0 +1,669 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChronoMap — Interactive Round</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#9A6B2F',
+        'success': '#1F5E43',
+        'on-success': '#FFFFFF',
+        'light-primary': '#971F0C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B93822',
+        'light-on-primary-container': '#FFDDD7',
+        'light-secondary': '#81551B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFC47F',
+        'light-on-secondary-container': '#794F15',
+        'light-tertiary': '#00537C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006CA0',
+        'light-on-tertiary-container': '#CFE8FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#FEDBD4',
+        'light-on-surface-variant': '#59413C',
+        'light-outline': '#8D716B',
+        'light-outline-variant': '#E1BFB8',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#FFB4A5',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB4A5',
+        'dark-on-primary': '#650900',
+        'dark-primary-container': '#B93822',
+        'dark-on-primary-container': '#FFDDD7',
+        'dark-secondary': '#F6BC78',
+        'dark-on-secondary': '#472A00',
+        'dark-secondary-container': '#684005',
+        'dark-on-secondary-container': '#E6AE6B',
+        'dark-tertiary': '#8FCDFF',
+        'dark-on-tertiary': '#00344F',
+        'dark-tertiary-container': '#006CA0',
+        'dark-on-tertiary-container': '#CFE8FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#59413C',
+        'dark-on-surface-variant': '#E1BFB8',
+        'dark-outline': '#A88A84',
+        'dark-outline-variant': '#59413C',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#AE301B',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '6px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-xl': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-xl-mobile': ['26px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tick-snap': '80ms',
+        'card-hover': '120ms',
+        'ink-stamp': '220ms',
+      },
+      transitionDelay: {
+        'tick-snap': '0ms',
+        'card-hover': '0ms',
+        'ink-stamp': '0ms',
+      },
+      transitionTimingFunction: {
+        'tick-snap': 'ease-out',
+        'card-hover': 'ease-out',
+        'ink-stamp': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes inkStamp {
+      0% {
+        opacity: 0;
+        transform: scale(1.55) rotate(-10deg);
+      }
+      65% {
+        opacity: 1;
+        transform: scale(0.95) rotate(-3deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(-4deg);
+      }
+    }
+    .animate-ink-stamp {
+      animation: inkStamp 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    input[type="range"].chrono-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].chrono-slider::-webkit-slider-runnable-track {
+      height: 6px;
+      background: #E5E2DD;
+      border: 1px solid #8D716B;
+      border-radius: 2px;
+    }
+    input[type="range"].chrono-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 28px;
+      margin-top: -12px;
+      background: #971F0C;
+      border: 1.5px solid #1C1C19;
+      border-radius: 2px;
+      transition: transform 80ms ease-out;
+    }
+    input[type="range"].chrono-slider:active::-webkit-slider-thumb {
+      transform: scale(1.08);
+    }
+    input[type="range"].chrono-slider::-moz-range-track {
+      height: 6px;
+      background: #E5E2DD;
+      border: 1px solid #8D716B;
+      border-radius: 2px;
+    }
+    input[type="range"].chrono-slider::-moz-range-thumb {
+      width: 20px;
+      height: 28px;
+      background: #971F0C;
+      border: 1.5px solid #1C1C19;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-surface-variant selection:text-light-on-surface">
+  <div class="min-h-[1024px] lg:h-[1024px] lg:overflow-hidden flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen|||lg:h-[1024px]===lg:h-[100dvh]">
+
+    <!-- Top HUD Bar -->
+    <header class="w-full border-b border-light-outline-variant bg-light-surface">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../chronomap-lobby/ChronoMapLobby.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-surface-container-lowest text-light-on-surface border border-light-outline rounded-sm hover:border-light-on-surface hover:bg-light-surface-container-low transition-colors duration-card-hover ease-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5"></path>
+              <path d="M12 19l-7-7 7-7"></path>
+            </svg>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Lobby</span>
+          </a>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-light-on-surface-variant">Chronomap</span>
+            <span class="text-light-outline-variant">/</span>
+            <span id="round-counter" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">Round 01 of 03</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant rounded-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Score</span>
+            <span id="total-score" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums font-bold">0</span>
+          </div>
+
+          <div class="hidden sm:flex items-center gap-gutter-sm px-gutter-md py-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant rounded-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Streak</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums font-bold">14</span>
+          </div>
+
+          <button id="audio-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle synth audio" aria-pressed="true" class="inline-flex items-center justify-center w-9 h-9 bg-light-surface-container-lowest text-light-on-surface border border-light-outline rounded-sm hover:border-light-on-surface hover:bg-light-surface-container-low transition-colors duration-card-hover ease-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <svg id="audio-icon-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="audio-icon-off" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Game Stage -->
+    <main class="flex-1 w-full max-w-[1200px] mx-auto px-gutter-lg py-gutter-md flex flex-col justify-between gap-gutter-md min-h-0">
+
+      <!-- Historical Prompt Header -->
+      <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+        <div>
+          <span id="sector-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-light-secondary">European Sector · Cold War Alignment</span>
+          <h1 id="round-prompt" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance mt-gutter-xs">
+            When did this Central European border alignment and Iron Curtain corridor take effect?
+          </h1>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span id="region-hover-readout" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-sm">
+            Hover a territory to inspect
+          </span>
+        </div>
+      </section>
+
+      <!-- SVG Historical Map Stage -->
+      <section class="relative flex-1 min-h-0 bg-light-surface-container-lowest border border-light-on-surface rounded-md overflow-hidden flex flex-col">
+        <!-- Map Top Coordinate Strip -->
+        <div class="px-gutter-md py-gutter-xs border-b border-light-outline-variant bg-light-surface-container-low flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+          <span id="map-coords">52.52° N, 13.40° E · CENTRAL CORRIDOR</span>
+          <div class="flex items-center gap-gutter-md">
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="w-2.5 h-2.5 inline-block bg-light-tertiary border border-light-on-surface rounded-sm"></span>
+              <span id="legend-a">Western Bloc</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="w-2.5 h-2.5 inline-block bg-light-primary border border-light-on-surface rounded-sm"></span>
+              <span id="legend-b">Eastern Bloc</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive SVG Map Canvas -->
+        <div class="relative flex-1 min-h-0 w-full flex items-center justify-center p-gutter-sm">
+          <svg id="historical-map-svg" viewBox="0 0 960 400" class="w-full h-full max-h-full" role="img" aria-label="Historical European geopolitical border map">
+            <defs>
+              <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E5E2DD" stroke-width="1"></path>
+              </pattern>
+              <pattern id="hatch-red" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#971F0C" stroke-width="1.5" stroke-opacity="0.22"></line>
+              </pattern>
+              <pattern id="hatch-blue" width="8" height="8" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#00537C" stroke-width="1.5" stroke-opacity="0.2"></line>
+              </pattern>
+            </defs>
+
+            <!-- Cartographic Graticule Background -->
+            <rect x="0" y="0" width="960" height="400" fill="#FCF9F4"></rect>
+            <rect x="0" y="0" width="960" height="400" fill="url(#grid-pattern)"></rect>
+
+            <!-- Sea & Coastline Backdrop -->
+            <path d="M 0 0 L 960 0 L 960 400 L 0 400 Z" fill="none" stroke="#8D716B" stroke-width="1"></path>
+
+            <!-- Western / Atlantic Sector -->
+            <g class="map-region cursor-pointer" data-region="Western Sector · Federal Republic &amp; NATO Corridor">
+              <path id="poly-west" d="M 110 95 L 250 75 L 330 110 L 385 100 L 420 145 L 435 215 L 405 275 L 340 295 L 245 310 L 155 280 L 105 205 Z" fill="url(#hatch-blue)" stroke="#00537C" stroke-width="1.5" class="transition-opacity duration-card-hover hover:opacity-80"></path>
+              <text x="245" y="195" text-anchor="middle" class="font-mono text-mono-sm fill-light-tertiary uppercase tracking-widest">Western Alignment</text>
+            </g>
+
+            <!-- Neutral Alpine / Northern Buffer -->
+            <g class="map-region cursor-pointer" data-region="Neutral Alpine &amp; Austrian Buffer Zone">
+              <path id="poly-neutral" d="M 340 295 L 405 275 L 475 290 L 500 345 L 395 360 L 330 335 Z" fill="#F0EDE9" stroke="#8D716B" stroke-width="1.5" stroke-dasharray="4 3" class="transition-opacity duration-card-hover hover:opacity-80"></path>
+              <text x="415" y="325" text-anchor="middle" class="font-mono text-mono-sm fill-light-on-surface-variant">NEUTRAL BUFFER</text>
+            </g>
+
+            <!-- Central Contested / Eastern Bloc Sector -->
+            <g class="map-region cursor-pointer" data-region="Eastern Sector · Warsaw Pact Frontier">
+              <path id="poly-east" d="M 420 145 L 515 90 L 660 85 L 785 120 L 835 220 L 760 320 L 610 335 L 500 345 L 475 290 L 405 275 L 435 215 Z" fill="url(#hatch-red)" stroke="#971F0C" stroke-width="1.5" class="transition-opacity duration-card-hover hover:opacity-80"></path>
+              <text x="640" y="210" text-anchor="middle" class="font-mono text-mono-sm fill-light-primary uppercase tracking-widest">Eastern Alignment</text>
+            </g>
+
+            <!-- Demarcation / Treaty Line -->
+            <path id="demarcation-line" d="M 385 100 L 420 145 L 435 215 L 405 275 L 475 290" fill="none" stroke="#1C1C19" stroke-width="2.5" stroke-dasharray="6 4"></path>
+
+            <!-- Focal City / Flashpoint Node -->
+            <g class="map-region cursor-pointer" data-region="Berlin Enclave · Divided Sector Checkpoint">
+              <circle cx="468" cy="148" r="14" fill="#FCF9F4" stroke="#971F0C" stroke-width="1.5"></circle>
+              <circle cx="468" cy="148" r="5" fill="#971F0C"></circle>
+              <line x1="482" y1="148" x2="532" y2="132" stroke="#1C1C19" stroke-width="1"></line>
+              <rect x="532" y="118" width="96" height="24" rx="2" fill="#FFFFFF" stroke="#1C1C19" stroke-width="1"></rect>
+              <text id="focal-city-label" x="580" y="134" text-anchor="middle" class="font-mono text-mono-sm fill-light-on-surface font-bold">BERLIN</text>
+            </g>
+
+            <!-- Secondary Treaty Node -->
+            <g class="map-region cursor-pointer" data-region="Vienna / Danube Diplomatic Corridor">
+              <circle cx="486" cy="285" r="5" fill="#81551B" stroke="#1C1C19" stroke-width="1"></circle>
+              <text id="secondary-city-label" x="500" y="289" class="font-mono text-mono-sm fill-light-on-surface">VIENNA</text>
+            </g>
+
+            <!-- Compass Rose -->
+            <g transform="translate(895, 56)" aria-hidden="true">
+              <circle cx="0" cy="0" r="22" fill="#FCF9F4" stroke="#8D716B" stroke-width="1"></circle>
+              <path d="M 0 -16 L 4 0 L 0 16 L -4 0 Z" fill="#1C1C19"></path>
+              <text x="0" y="-26" text-anchor="middle" class="font-mono text-mono-sm fill-light-on-surface-variant">N</text>
+            </g>
+          </svg>
+
+          <!-- Ink Stamp Overlay (Appears on Guess Reveal) -->
+          <div id="ink-stamp-overlay" class="hidden absolute top-gutter-lg right-gutter-lg pointer-events-none select-none">
+            <div class="border-2 border-light-primary bg-light-surface/95 px-gutter-lg py-gutter-md rounded-sm text-center">
+              <div data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-widest text-light-primary">Archival Stamp</div>
+              <div id="stamp-year-badge" data-design-text-token="mono-xl" class="font-mono text-mono-xl text-light-primary tabular-nums font-bold">1961</div>
+              <div id="stamp-delta-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums mt-gutter-xs">EXACT · +1,000 PTS</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tactile Timeline Slider Console -->
+      <section class="bg-light-surface-container-low border border-light-outline rounded-sm p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <!-- Year Readout -->
+          <div class="flex items-baseline gap-gutter-md shrink-0">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant block">Your Estimate</span>
+              <span id="year-readout" data-design-text-token="mono-xl" class="font-mono text-mono-xl-mobile lg:text-mono-xl text-light-primary tabular-nums font-bold">1955</span>
+            </div>
+            <div id="reveal-summary" class="hidden border-l border-light-outline-variant pl-gutter-md">
+              <span id="reveal-target-label" data-design-text-token="mono-md" class="font-mono text-mono-md text-success font-bold tabular-nums block">True Year: 1961</span>
+              <span id="reveal-note" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Construction of the Berlin Wall sealed the inner-German frontier.</span>
+            </div>
+          </div>
+
+          <!-- Tactile Slider & Calibrated Tick Marks (1815-2025) -->
+          <div class="flex-1 flex flex-col gap-gutter-xs px-gutter-sm">
+            <label data-component-id="slider-discrete" data-component-type="slider" data-component-variant="discrete" class="block w-full">
+              <span class="sr-only">Select historical year between 1815 and 2025</span>
+              <input id="year-slider" type="range" min="1815" max="2025" value="1955" step="1" list="chrono-ticks" class="chrono-slider w-full">
+              <datalist id="chrono-ticks">
+                <option value="1815" label="1815"></option>
+                <option value="1850" label="1850"></option>
+                <option value="1900" label="1900"></option>
+                <option value="1950" label="1950"></option>
+                <option value="2000" label="2000"></option>
+                <option value="2025" label="2025"></option>
+              </datalist>
+            </label>
+
+            <!-- Calibrated Ruler Tick Marks -->
+            <div class="relative w-full h-6 select-none" aria-hidden="true">
+              <div id="ruler-ticks" class="w-full flex justify-between items-start px-gutter-xs"></div>
+              <div class="w-full flex justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums mt-gutter-xs">
+                <span>1815</span>
+                <span>1850</span>
+                <span>1900</span>
+                <span>1950</span>
+                <span>2000</span>
+                <span>2025</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stamp Year / Next Round Action -->
+          <div class="shrink-0 flex items-center gap-gutter-sm">
+            <button id="stamp-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full lg:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md bg-light-primary text-light-on-primary border border-light-primary rounded-sm hover:bg-light-primary-container transition-colors duration-card-hover ease-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 20h14"></path>
+                <path d="M7 16h10l-1-5H8l-1 5z"></path>
+                <path d="M12 11V4"></path>
+                <circle cx="12" cy="4" r="2"></circle>
+              </svg>
+              <span id="stamp-btn-label" data-design-text-token="label-lg" class="font-label text-label-lg">Stamp Year</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var ROUNDS = [
+        {
+          sector: 'European Sector · Cold War Alignment',
+          prompt: 'When did this Central European border alignment and Iron Curtain corridor take effect?',
+          coords: '52.52° N, 13.40° E · CENTRAL CORRIDOR',
+          focalCity: 'BERLIN',
+          secondaryCity: 'VIENNA',
+          legendA: 'Western Bloc',
+          legendB: 'Eastern Bloc',
+          targetYear: 1961,
+          note: 'Construction of the Berlin Wall sealed the inner-German frontier.'
+        },
+        {
+          sector: 'Treaty Archive · Post-War Redrawing',
+          prompt: 'In which year did the Paris Peace Conference establish these new Central European republics?',
+          coords: '48.80° N, 2.12° E · VERSAILLES TREATY',
+          focalCity: 'PRAGUE',
+          secondaryCity: 'DANZIG',
+          legendA: 'Allied Powers',
+          legendB: 'Successor States',
+          targetYear: 1919,
+          note: 'The Treaty of Versailles reshaped Central Europe after World War I.'
+        },
+        {
+          sector: 'Eurasian Frontier · Dissolution Era',
+          prompt: 'When did these post-Cold War sovereign borders replace the former union?',
+          coords: '55.75° N, 37.61° E · EASTERN TRANSITION',
+          focalCity: 'KYIV',
+          secondaryCity: 'MINSK',
+          legendA: 'European Union',
+          legendB: 'New Republics',
+          targetYear: 1991,
+          note: 'The Belavezha Accords formalized the dissolution of the Soviet Union.'
+        }
+      ];
+
+      var currentRoundIdx = 0;
+      var totalScore = 0;
+      var isRevealed = false;
+      var audioEnabled = true;
+      var audioCtx = null;
+      var lastTickYear = 1955;
+
+      try {
+        var saved = localStorage.getItem('chronomap_audio');
+        if (saved === 'off') audioEnabled = false;
+      } catch (e) {}
+
+      // Web Audio API Synth Hook
+      function ensureAudio() {
+        if (!audioCtx) {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      function playMechanicalTick() {
+        if (!audioEnabled) return;
+        ensureAudio();
+        if (!audioCtx) return;
+        var now = audioCtx.currentTime;
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(1180, now);
+        osc.frequency.exponentialRampToValueAtTime(280, now + 0.018);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.018);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.02);
+      }
+
+      function playWarmChime() {
+        if (!audioEnabled) return;
+        ensureAudio();
+        if (!audioCtx) return;
+        var now = audioCtx.currentTime;
+        var freqs = [523.25, 659.25, 783.99];
+        freqs.forEach(function (freq, idx) {
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.045);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.045);
+          gain.gain.linearRampToValueAtTime(0.09, now + idx * 0.045 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.045 + 0.75);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.045);
+          osc.stop(now + idx * 0.045 + 0.8);
+        });
+      }
+
+      // Build calibrated tick marks (1815-2025)
+      var rulerTicks = document.getElementById('ruler-ticks');
+      for (var i = 0; i <= 42; i++) {
+        var tick = document.createElement('span');
+        var isMajor = i % 7 === 0;
+        tick.className = isMajor
+          ? 'w-px h-3 bg-light-on-surface inline-block'
+          : 'w-px h-1.5 bg-light-outline inline-block';
+        rulerTicks.appendChild(tick);
+      }
+
+      var slider = document.getElementById('year-slider');
+      var yearReadout = document.getElementById('year-readout');
+      var stampBtn = document.getElementById('stamp-btn');
+      var stampBtnLabel = document.getElementById('stamp-btn-label');
+      var stampOverlay = document.getElementById('ink-stamp-overlay');
+      var stampYearBadge = document.getElementById('stamp-year-badge');
+      var stampDeltaBadge = document.getElementById('stamp-delta-badge');
+      var revealSummary = document.getElementById('reveal-summary');
+      var revealTargetLabel = document.getElementById('reveal-target-label');
+      var revealNote = document.getElementById('reveal-note');
+      var totalScoreEl = document.getElementById('total-score');
+      var roundCounterEl = document.getElementById('round-counter');
+
+      function loadRound(idx) {
+        var r = ROUNDS[idx];
+        isRevealed = false;
+        document.getElementById('sector-badge').textContent = r.sector;
+        document.getElementById('round-prompt').textContent = r.prompt;
+        document.getElementById('map-coords').textContent = r.coords;
+        document.getElementById('focal-city-label').textContent = r.focalCity;
+        document.getElementById('secondary-city-label').textContent = r.secondaryCity;
+        document.getElementById('legend-a').textContent = r.legendA;
+        document.getElementById('legend-b').textContent = r.legendB;
+        roundCounterEl.textContent = 'Round 0' + (idx + 1) + ' of 0' + ROUNDS.length;
+
+        slider.disabled = false;
+        stampOverlay.classList.add('hidden');
+        stampOverlay.classList.remove('animate-ink-stamp');
+        revealSummary.classList.add('hidden');
+        stampBtnLabel.textContent = 'Stamp Year';
+      }
+
+      slider.addEventListener('input', function () {
+        var val = parseInt(slider.value, 10);
+        yearReadout.textContent = val;
+        if (val !== lastTickYear) {
+          lastTickYear = val;
+          playMechanicalTick();
+        }
+      });
+
+      stampBtn.addEventListener('click', function () {
+        if (!isRevealed) {
+          var guess = parseInt(slider.value, 10);
+          var r = ROUNDS[currentRoundIdx];
+          var diff = Math.abs(guess - r.targetYear);
+          var pts = Math.max(0, 1000 - diff * 25);
+          totalScore += pts;
+          totalScoreEl.textContent = totalScore.toLocaleString();
+
+          stampYearBadge.textContent = guess;
+          stampDeltaBadge.textContent = diff === 0
+            ? 'EXACT · +' + pts + ' PTS'
+            : '±' + diff + ' YRS · +' + pts + ' PTS';
+
+          revealTargetLabel.textContent = 'True Year: ' + r.targetYear;
+          revealNote.textContent = r.note;
+
+          stampOverlay.classList.remove('hidden');
+          void stampOverlay.offsetWidth;
+          stampOverlay.classList.add('animate-ink-stamp');
+          revealSummary.classList.remove('hidden');
+
+          slider.disabled = true;
+          isRevealed = true;
+          stampBtnLabel.textContent = currentRoundIdx < ROUNDS.length - 1 ? 'Next Round' : 'Play Again';
+          playWarmChime();
+        } else {
+          if (currentRoundIdx < ROUNDS.length - 1) {
+            currentRoundIdx++;
+          } else {
+            currentRoundIdx = 0;
+            totalScore = 0;
+            totalScoreEl.textContent = '0';
+          }
+          loadRound(currentRoundIdx);
+        }
+      });
+
+      // Map region hover inspection
+      var hoverReadout = document.getElementById('region-hover-readout');
+      var regions = document.querySelectorAll('.map-region');
+      regions.forEach(function (reg) {
+        reg.addEventListener('mouseenter', function () {
+          hoverReadout.textContent = reg.getAttribute('data-region');
+        });
+        reg.addEventListener('mouseleave', function () {
+          hoverReadout.textContent = 'Hover a territory to inspect';
+        });
+      });
+
+      // Audio toggle
+      var toggleBtn = document.getElementById('audio-toggle-btn');
+      var iconOn = document.getElementById('audio-icon-on');
+      var iconOff = document.getElementById('audio-icon-off');
+
+      function renderAudioState() {
+        if (audioEnabled) {
+          iconOn.classList.remove('hidden');
+          iconOff.classList.add('hidden');
+          toggleBtn.setAttribute('aria-pressed', 'true');
+        } else {
+          iconOn.classList.add('hidden');
+          iconOff.classList.remove('hidden');
+          toggleBtn.setAttribute('aria-pressed', 'false');
+        }
+      }
+      renderAudioState();
+
+      toggleBtn.addEventListener('click', function () {
+        audioEnabled = !audioEnabled;
+        try {
+          localStorage.setItem('chronomap_audio', audioEnabled ? 'on' : 'off');
+        } catch (e) {}
+        renderAudioState();
+        if (audioEnabled) playMechanicalTick();
+      });
+
+      loadRound(0);
+    })();
+  </script>
+
+
+</body></html>

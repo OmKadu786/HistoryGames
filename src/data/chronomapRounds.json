@@ -1,0 +1,152 @@
+[
+  {
+    "id": "vienna-settlement",
+    "year": 1815,
+    "toleranceYears": 8,
+    "regionFocus": { "bbox": [-12, 35, 32, 63], "center": [10, 50] },
+    "prompt": "Which diplomatic settlement restored the balance of power across the European continent after a generation of war?",
+    "historicalContext": "The Congress of Vienna redrew the map after Napoleon's defeat and established a new European balance of power.",
+    "eraTag": "EUROPE · RESTORATION",
+    "mapFile": "/maps/world_1815.json"
+  },
+  {
+    "id": "german-unification",
+    "year": 1871,
+    "toleranceYears": 7,
+    "regionFocus": { "bbox": [2, 43, 26, 61], "center": [13, 51] },
+    "prompt": "In which year did a Prussian-led union transform the patchwork of German states into a single empire?",
+    "historicalContext": "The German Empire was proclaimed at Versailles after Prussia's victory in the Franco-Prussian War.",
+    "eraTag": "CENTRAL EUROPE · UNIFICATION",
+    "mapFile": "/maps/world_1871.json"
+  },
+  {
+    "id": "colonial-africa",
+    "year": 1880,
+    "toleranceYears": 10,
+    "regionFocus": { "bbox": [-18, -36, 52, 38], "center": [18, 2] },
+    "prompt": "When did this continental arrangement precede the rapid acceleration of European claims across Africa?",
+    "historicalContext": "The 1880 map captures Africa before the Scramble intensified following the Berlin Conference of 1884–85.",
+    "eraTag": "AFRICA · IMPERIAL CLAIMS",
+    "mapFile": "/maps/world_1880.json"
+  },
+  {
+    "id": "imperial-turn-century",
+    "year": 1900,
+    "toleranceYears": 8,
+    "regionFocus": { "bbox": [-18, -38, 54, 38], "center": [18, 0] },
+    "prompt": "At the turn of the century, which moment does this partitioned African political landscape represent?",
+    "historicalContext": "By 1900, European powers had claimed most of Africa, with Ethiopia and Liberia remaining independent.",
+    "eraTag": "AFRICA · PARTITION",
+    "mapFile": "/maps/world_1900.json"
+  },
+  {
+    "id": "great-war-eve",
+    "year": 1914,
+    "toleranceYears": 6,
+    "regionFocus": { "bbox": [-14, 35, 42, 63], "center": [15, 50] },
+    "prompt": "Which year's imperial frontiers stood on the eve of a conflict that would dismantle several dynasties?",
+    "historicalContext": "The outbreak of the First World War brought the Austro-Hungarian, Ottoman, German, and Russian empires into a conflict that reshaped Europe.",
+    "eraTag": "EUROPE · IMPERIAL FRONTIERS",
+    "mapFile": "/maps/world_1914.json"
+  },
+  {
+    "id": "peace-settlement",
+    "year": 1920,
+    "toleranceYears": 6,
+    "regionFocus": { "bbox": [-15, 34, 45, 64], "center": [16, 50] },
+    "prompt": "When did new republics and mandates replace much of the old imperial order after the armistice?",
+    "historicalContext": "Postwar treaties dissolved empires and established new states including Poland, Czechoslovakia, and Yugoslavia.",
+    "eraTag": "EUROPE · PEACE SETTLEMENT",
+    "mapFile": "/maps/world_1920.json"
+  },
+  {
+    "id": "interwar-world",
+    "year": 1930,
+    "toleranceYears": 7,
+    "regionFocus": { "bbox": [-14, 35, 43, 63], "center": [15, 50] },
+    "prompt": "Which interwar moment shows the post-treaty borders before expansionist revisions began?",
+    "historicalContext": "The 1930 map shows a Europe of new nation-states, including the Free City of Danzig and a re-established Poland.",
+    "eraTag": "EUROPE · INTERWAR",
+    "mapFile": "/maps/world_1930.json"
+  },
+  {
+    "id": "munich-crisis",
+    "year": 1938,
+    "toleranceYears": 5,
+    "regionFocus": { "bbox": [-14, 35, 43, 63], "center": [15, 50] },
+    "prompt": "When was this Central European frontier recorded, shortly before a major territorial crisis?",
+    "historicalContext": "The Munich Agreement transferred the Sudetenland from Czechoslovakia to Germany in the year shown.",
+    "eraTag": "CENTRAL EUROPE · CRISIS",
+    "mapFile": "/maps/world_1938.json"
+  },
+  {
+    "id": "postwar-partition",
+    "year": 1945,
+    "toleranceYears": 5,
+    "regionFocus": { "bbox": [-15, 35, 45, 64], "center": [15, 50] },
+    "prompt": "Which year's borders reflect the defeat of the Axis powers and the first postwar occupation zones?",
+    "historicalContext": "Germany and Austria were divided into Allied occupation zones as the Second World War ended in Europe.",
+    "eraTag": "EUROPE · POSTWAR DIVISION",
+    "mapFile": "/maps/world_1945.json"
+  },
+  {
+    "id": "decolonization-wave",
+    "year": 1960,
+    "toleranceYears": 7,
+    "regionFocus": { "bbox": [-20, -38, 54, 38], "center": [18, 1] },
+    "prompt": "Which year saw a remarkable wave of African independence, with seventeen new states emerging?",
+    "historicalContext": "Often called the Year of Africa, 1960 saw seventeen African countries gain independence.",
+    "eraTag": "AFRICA · INDEPENDENCE",
+    "mapFile": "/maps/world_1960.json"
+  },
+  {
+    "id": "post-soviet-borders",
+    "year": 1994,
+    "toleranceYears": 5,
+    "regionFocus": { "bbox": [18, 34, 66, 72], "center": [42, 53] },
+    "prompt": "When did these post-Soviet and post-Yugoslav states settle into the new European order?",
+    "historicalContext": "The map reflects new internationally recognized borders following the dissolution of the Soviet Union and Yugoslavia.",
+    "eraTag": "EURASIA · NEW REPUBLICS",
+    "mapFile": "/maps/world_1994.json"
+  },
+  {
+    "id": "millennium-map",
+    "year": 2000,
+    "toleranceYears": 5,
+    "regionFocus": { "bbox": [-14, 35, 45, 63], "center": [15, 50] },
+    "prompt": "Which turn-of-the-millennium snapshot shows Europe after reunification and before its largest eastward expansion?",
+    "historicalContext": "Germany had reunified, while most Central and Eastern European states had not yet joined the European Union.",
+    "eraTag": "EUROPE · MILLENNIUM",
+    "mapFile": "/maps/world_2000.json"
+  },
+  {
+    "id": "african-union-era",
+    "year": 2010,
+    "toleranceYears": 4,
+    "regionFocus": { "bbox": [-20, -38, 54, 38], "center": [18, 1] },
+    "prompt": "When did this African political map include the continent-wide union formed earlier in the decade?",
+    "historicalContext": "The African Union, launched in 2002, had become the continent's principal regional organization.",
+    "eraTag": "AFRICA · CONTEMPORARY",
+    "mapFile": "/maps/world_2010.json"
+  },
+  {
+    "id": "eurozone-frontiers",
+    "year": 2012,
+    "toleranceYears": 4,
+    "regionFocus": { "bbox": [-14, 35, 45, 63], "center": [15, 50] },
+    "prompt": "Which early-2010s map captures the European Union during the sovereign-debt crisis?",
+    "historicalContext": "The Eurozone crisis tested the shared currency while Croatia was still outside the European Union.",
+    "eraTag": "EUROPE · EUROZONE",
+    "mapFile": "/maps/world_2012.json"
+  },
+  {
+    "id": "congress-of-berlin",
+    "year": 1878,
+    "toleranceYears": 6,
+    "regionFocus": { "bbox": [-14, 35, 44, 64], "center": [15, 50] },
+    "prompt": "When did European powers redraw Balkan boundaries at a congress convened after a major eastern war?",
+    "historicalContext": "The Congress of Berlin revised the Treaty of San Stefano and recognized the independence of several Balkan states.",
+    "eraTag": "EUROPE · CONGRESS SYSTEM",
+    "mapFile": "/maps/world_1878.json"
+  }
+]
